@@ -5,7 +5,9 @@ dotenv.config();
 
 export const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
+    const conn = await mongoose.connect(process.env.MONGO_URI,{
+         dbName: "Contact_Manager"
+    });
 
     console.log("Database connection successful!");
     console.log(`MongoDB Connected: ${conn.connection.host}`);
